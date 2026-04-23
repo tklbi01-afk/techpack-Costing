@@ -199,40 +199,6 @@
     gap: 16px;
   }
 
-  .icon-btn {
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--text-muted);
-    background-color: transparent;
-    transition: var(--transition);
-  }
-
-  .icon-btn:hover {
-    background-color: var(--bg-color);
-    color: var(--text-main);
-    transform: scale(1.05);
-  }
-
-  .avatar {
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 2px solid white;
-    box-shadow: var(--shadow-sm);
-    cursor: pointer;
-    transition: var(--transition);
-  }
-
-  .avatar:hover {
-    transform: scale(1.05);
-    box-shadow: var(--shadow-md);
-  }
-
   /* Main Content */
   .main-content {
     flex: 1;
@@ -840,14 +806,32 @@
         </div>
       </div>
       <div class="nav-right">
-        <button class="icon-btn">
+        <button class="icon-btn"
+          style="width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--text-muted); background: transparent; transition: var(--transition);">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
             stroke-linecap="round" stroke-linejoin="round">
             <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
             <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
           </svg>
         </button>
-        <img class="avatar" src="https://i.pravatar.cc/150?u=a042581f4e29026704f" alt="User Profile" />
+        
+        <!-- Updated Profile Container -->
+        <div class="profile-container" id="profile-trigger">
+          <img id="user-avatar"
+            style="width: 36px; height: 36px; border-radius: 50%; object-fit: cover; border: 2px solid white; box-shadow: var(--shadow-sm);"
+            src="https://via.placeholder.com/150" alt="User Profile" />
+            
+          <div class="user-dropdown" id="user-dropdown">
+            <div class="dropdown-header">
+              <span class="user-email" id="dropdown-email">Loading...</span>
+            </div>
+            <div class="dropdown-divider"></div>
+            <button class="sign-out-btn" id="sign-out-btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+              Sign Out
+            </button>
+          </div>
+        </div>
       </div>
     </nav>
 
@@ -983,14 +967,6 @@
               <div id="sel-detail-season">-</div>
             </div>
             <div class="detail-item">
-              <label>Main Fabric</label>
-              <div id="sel-detail-fabric">-</div>
-            </div>
-            <div class="detail-item">
-              <label>Fabric Header</label>
-              <div id="sel-detail-header">-</div>
-            </div>
-            <div class="detail-item">
               <label>PL Name</label>
               <div id="sel-detail-pl">-</div>
             </div>
@@ -1005,6 +981,24 @@
             <div class="detail-item">
               <label>Created By</label>
               <div id="sel-detail-created-by">-</div>
+            </div>
+            <div class="detail-item"
+              style="grid-column: 1 / -1; border-top: 1px dotted #e2e8f0; padding-top: 12px; margin-top: 8px;">
+              <label>Fabric Details</label>
+              <div id="sel-detail-fabric-container"
+                style="display: flex; flex-direction: column; gap: 8px; width: 100%;">
+                <div style="color: var(--text-muted); font-style: italic; font-size: 12px;">No fabric details available
+                </div>
+              </div>
+            </div>
+            <div class="detail-item"
+              style="grid-column: 1 / -1; border-top: 1px dotted #e2e8f0; padding-top: 12px; margin-top: 8px;">
+              <label>Fabric Details</label>
+              <div id="sel-detail-fabric-container"
+                style="display: flex; flex-direction: column; gap: 8px; width: 100%;">
+                <div style="color: var(--text-muted); font-style: italic; font-size: 12px;">No fabric details available
+                </div>
+              </div>
             </div>
             <div class="detail-item"
               style="grid-column: 1 / -1; border-top: 1px solid #e2e8f0; padding-top: 12px; margin-top: 4px;">
@@ -1030,6 +1024,316 @@
             color: #1e293b;
             font-size: 13.5px;
             line-height: 1.4;
+          }
+
+          .fabric-badge-item {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 8px 12px;
+            display: grid;
+            grid-template-columns: 30px 60px 1.2fr 80px 1fr 70px 80px;
+            gap: 12px;
+            align-items: center;
+            min-width: 800px;
+          }
+
+          .fabric-badge-opt {
+            background: var(--primary-color);
+            color: white;
+            width: 24px;
+            height: 24px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 700;
+          }
+
+          .fabric-info-col {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+          }
+
+          .fabric-info-label {
+            font-size: 9px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            font-weight: 700;
+          }
+
+          .fabric-info-val {
+            font-size: 12px;
+            color: var(--text-main);
+            word-break: break-word;
+            line-height: 1.2;
+          }
+
+          /* Modal System from Meeting Module */
+          .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.42);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2500;
+            backdrop-filter: blur(2px);
+          }
+
+          .modal-window {
+            background: white;
+            width: 920px;
+            max-width: 96vw;
+            max-height: 90vh;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            overflow: hidden;
+            animation: modalFadeUp 0.3s ease-out;
+          }
+
+          @keyframes modalFadeUp {
+            from {
+              opacity: 0;
+              transform: translateY(20px);
+            }
+
+            to {
+              opacity: 1;
+              transform: translateY(0);
+            }
+          }
+
+          .modal-header {
+            padding: 1.25rem 1.75rem;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+          }
+
+          .modal-header h2 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin: 0;
+          }
+
+          .close-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #94a3b8;
+            transition: color 0.2s;
+          }
+
+          .close-btn:hover {
+            color: #475569;
+          }
+
+          .modal-body {
+            padding: 1.75rem;
+            overflow-y: auto;
+            flex: 1;
+            background: #fff;
+          }
+
+          .modal-footer {
+            padding: 1rem 1.5rem;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            background: #f8fafc;
+          }
+
+          /* Detail List Styling */
+          .form-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+          }
+
+          .detail-row {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px dashed #e2e8f0;
+            padding: 0.75rem 0.5rem;
+            align-items: flex-start;
+            gap: 24px;
+          }
+
+          .detail-row:last-child {
+            border-bottom: none;
+          }
+
+          .detail-label {
+            color: #64748b;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            min-width: 160px;
+          }
+
+          .detail-value {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: #1e293b;
+            text-align: right;
+            word-break: break-word;
+          }
+
+          /* User Dropdown Menu (Meeting Style) */
+          .profile-container {
+            position: relative;
+            cursor: pointer;
+          }
+
+          .user-dropdown {
+            position: absolute;
+            top: calc(100% + 12px);
+            right: 0;
+            width: 240px;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(12px);
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            padding: 8px;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+          }
+
+          .user-dropdown.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+          }
+
+          .dropdown-header {
+            padding: 12px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+          }
+
+          .user-email {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #0f172a;
+            word-break: break-all;
+          }
+
+          .dropdown-divider {
+            height: 1px;
+            background-color: #e2e8f0;
+            margin: 4px 0;
+          }
+
+          .sign-out-btn {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            background: transparent;
+            border: none;
+            border-radius: 8px;
+            color: #ef4444;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+          }
+
+          .sign-out-btn:hover {
+            background: rgba(239, 68, 68, 0.1);
+          }
+
+          /* Fabric Table Styling */
+          .fabric-table-wrap {
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            margin-top: 24px;
+            margin-bottom: 24px;
+            overflow: hidden;
+            background: #f8fafc;
+          }
+
+          .fabric-table-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 14px;
+            border-bottom: 1px solid #e2e8f0;
+            background: #f1f5f9;
+          }
+
+          .fabric-table-title {
+            font-size: 0.75rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+          }
+
+          .fabric-table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+          }
+
+          .fabric-table th,
+          .fabric-table td {
+            border-right: 1px solid #e2e8f0;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 10px 12px;
+            font-size: 0.82rem;
+            text-align: left;
+          }
+
+          .fabric-table th {
+            background: #f8fafc;
+            color: #64748b;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.7rem;
+          }
+
+          .fabric-table td {
+            background: #fff;
+            color: #1e293b;
+          }
+
+          .fabric-table tr:last-child td {
+            border-bottom: none;
+          }
+
+          .fabric-table th:last-child,
+          .fabric-table td:last-child {
+            border-right: none;
+          }
+
+          .fabric-opt-chip {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+            border-radius: 6px;
+            background: var(--primary-color);
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 700;
           }
         </style>
 
@@ -1092,7 +1396,8 @@
           <label style="display: block; font-size: 12px; font-weight: 700; color: #64748b; margin-bottom: 6px;">CUSTOMER
             REFERENCE</label>
           <input type="text" id="filter-style" list="style-list-tp" class="btn-outline"
-            style="width: 100%; text-align: left; padding: 10px;" placeholder="Search or select Customer Reference..." />
+            style="width: 100%; text-align: left; padding: 10px;"
+            placeholder="Search or select Customer Reference..." />
           <datalist id="style-list-tp"></datalist>
         </div>
         <div>
@@ -1103,7 +1408,8 @@
           <datalist id="cust-list-tp"></datalist>
         </div>
         <div>
-          <label style="display: block; font-size: 12px; font-weight: 700; color: #64748b; margin-bottom: 6px;">PL Name</label>
+          <label style="display: block; font-size: 12px; font-weight: 700; color: #64748b; margin-bottom: 6px;">PL
+            Name</label>
           <input type="text" id="filter-pl" list="pl-list-tp" class="btn-outline"
             style="width: 100%; text-align: left; padding: 10px;" placeholder="Search or select PL..." />
           <datalist id="pl-list-tp"></datalist>
@@ -1124,17 +1430,21 @@
     </div>
   </div>
 
-  <!-- Details Modal -->
-  <div class="modal" id="details-modal"
-    style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 2000; justify-content: center; align-items: center;">
-    <div class="card"
-      style="width: 500px; padding: 24px; background: white; border-radius: 8px; max-height: 80vh; overflow-y: auto;">
-      <h3 style="margin-bottom: 16px; border-bottom: 1px solid #ddd; padding-bottom: 8px;">Request Details</h3>
-      <div id="details-content" style="line-height: 1.6; font-size: 14px; margin-bottom: 24px;">
-        <!-- Populated via JS -->
+  <!-- Details Modal (Premium Meeting Design) -->
+  <div class="modal-backdrop" id="details-modal">
+    <div class="modal-window">
+      <div class="modal-header">
+        <h2>Request Details</h2>
+        <button class="close-btn" id="close-details-btn">&times;</button>
       </div>
-      <div style="display: flex; justify-content: flex-end;">
-        <button class="btn-secondary" id="close-details-btn" style="padding: 8px 16px;">Close</button>
+      <div class="modal-body">
+        <div id="details-content">
+          <!-- Details injected here via JS -->
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" onclick="document.getElementById('details-modal').style.display='none';"
+          style="padding: 10px 20px; font-weight: 600;">Close</button>
       </div>
     </div>
   </div>
@@ -1223,12 +1533,98 @@
       // FIX 2: Removed the broken %27 at the end of the URL.
       //        Paste your Apps Script Web App URL below (no quotes issues).
       // ============================================================
-      const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzSdyx3uNKZPhbhwg_eIc_VmRTvUNF8-Q5z9hunbr7seSuz2nNdO-awDI8qserEQHkr/exec';
+      const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxZ4f9sdtoTb2Ps0E5Q8NX1FV7qhfJXEx-AzazDqZLfsnkfKhV3xqEMBPVGdTYuWh8TSg/exec';
+      const APPS_SCRIPT_URL = GOOGLE_SCRIPT_URL; // Alias for consistency
 
       // --- Tab Interactivity Removed ---
 
       // --- Dynamic Table Data (from Google Sheets) ---
       let requestsRows = [];
+
+      function renderFabricDetails(row, targetContainerId = 'sel-detail-fabric-container') {
+        const container = document.getElementById(targetContainerId);
+        if (!container) return;
+        container.innerHTML = '';
+
+        const rawAddOns = row['Fabric Add Ons'] || row.Fabric_Add_Ons || '';
+        let fabricRows = [];
+
+        if (rawAddOns && String(rawAddOns).startsWith('[')) {
+          try {
+            fabricRows = JSON.parse(rawAddOns);
+          } catch (e) {
+            console.error("Fabric JSON parse error", e);
+          }
+        }
+
+        if (!Array.isArray(fabricRows) || fabricRows.length === 0) {
+          const mainFabric = row.Main_Fabric || row.mainFabric || row['Fabric Add Ons'] || '';
+          if (mainFabric && mainFabric !== '-') {
+            fabricRows = [{
+              opt: 'A',
+              fabric: mainFabric,
+              header: row.Fabric_Header || row.fabricHeader || '',
+              type: '', gms: '', composition: '', width: ''
+            }];
+          }
+        }
+
+        if (!Array.isArray(fabricRows) || fabricRows.length === 0) {
+          container.innerHTML = '<div style="color: var(--text-muted); font-style: italic; font-size: 12px; padding: 10px; border: 1px solid #e2e8f0; border-radius: 8px; background: #f8fafc;">No fabric details available</div>';
+          return;
+        }
+
+        // Define columns and check which ones have data
+        const columns = [
+          { key: "opt", label: "OPT", width: "45px" },
+          { key: "type", label: "Type", width: "" },
+          { key: "fabric", label: "Fabric Name", width: "" },
+          { key: "gms", label: "GMS", width: "70px" },
+          { key: "composition", label: "Composition", width: "" },
+          { key: "width", label: "Width", width: "70px" },
+          { key: "header", label: "Header", width: "" }
+        ];
+
+        const activeCols = columns.filter(col => {
+          if (col.key === 'opt' || col.key === 'fabric') return true; // Always show OPT and Fabric Name
+          return fabricRows.some(r => r[col.key] && String(r[col.key]).trim() !== '' && String(r[col.key]).trim() !== '-');
+        });
+
+        const tableHtml = `
+          <div class="fabric-table-wrap">
+            <div class="fabric-table-toolbar">
+              <span class="fabric-table-title">Fabric Details</span>
+            </div>
+            <div style="overflow-x: auto;">
+              <table class="fabric-table">
+                <thead>
+                  <tr>
+                    ${activeCols.map(col => `<th ${col.width ? `style="width: ${col.width};"` : ''}>${col.label}</th>`).join('')}
+                  </tr>
+                </thead>
+                <tbody>
+                  ${fabricRows.map((item, idx) => `
+                    <tr>
+                      ${activeCols.map(col => {
+          let val = item[col.key] || (col.key === 'opt' ? String.fromCharCode(65 + idx) : '-');
+          let displayVal = val;
+          if (String(val).startsWith('http')) {
+            displayVal = `<a href="${val}" target="_blank" style="color: #3b82f6; font-weight: 700; text-decoration: underline;">Open Folder</a>`;
+          }
+          if (col.key === 'opt') {
+            return `<td><div class="fabric-opt-chip">${val}</div></td>`;
+          }
+          return `<td ${col.key === 'fabric' ? 'style="font-weight: 600;"' : ''}>${displayVal}</td>`;
+        }).join('')}
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+        container.innerHTML = tableHtml;
+      }
 
       // Filter states
       let currentTab = 'Uploads';
@@ -1241,26 +1637,35 @@
 
       // Load Data from Google Sheets API
       async function loadTableData() {
-        tableBody.innerHTML = '<tr><td colspan="7" style="text-align: center; padding: 40px;">⏳ Loading data from Google Sheets...</td></tr>';
+        tableBody.innerHTML = '<tr><td colspan="8" style="text-align: center; padding: 40px;">⏳ Loading data...</td></tr>';
         try {
-          const response = await fetch(`${GOOGLE_SCRIPT_URL}?t=${new Date().getTime()}`);
-          if (!response.ok) throw new Error(`Network response was not ok: ${response.status}`);
-          const data = await response.json();
-          requestsRows = data;
-          populateDatalists();
-          renderTable();
+          const response = await fetch(APPS_SCRIPT_URL, {
+            method: 'POST',
+            body: JSON.stringify({
+              action: 'get_all',
+              statusFilter: ['Awaiting Techpack', 'Awaiting Pattern']
+            })
+          });
+          const result = await response.json();
+          if (result.status === 'success') {
+            requestsRows = result.data;
+            populateDatalists();
+            renderTable();
+          } else {
+            throw new Error(result.message || 'Fetch failed');
+          }
         } catch (error) {
-          console.error("Failed to load data from Google Sheets:", error);
-          tableBody.innerHTML = `<tr><td colspan="8" style="text-align: center; color: #dc2626; padding: 40px;">❌ Failed to load data: <b>${error.message}</b></td></tr>`;
+          console.error("Failed to load data:", error);
+          tableBody.innerHTML = `<tr><td colspan="8" style="text-align: center; color: #dc2626; padding: 40px;">❌ Error: <b>${error.message}</b></td></tr>`;
         }
       }
 
       function populateDatalists() {
-        const ids = [...new Set(requestsRows.map(r => r.id).filter(Boolean))];
-        const styles = [...new Set(requestsRows.map(r => r.style || r.Style).filter(Boolean))];
-        const pls = [...new Set(requestsRows.map(r => r.assignee || r.PL_Name).filter(Boolean))];
-        const customers = [...new Set(requestsRows.map(r => r.customer || r.Customer).filter(Boolean))];
-        const statuses = [...new Set(requestsRows.map(r => r.status || r.Status).filter(Boolean))];
+        const ids = [...new Set(requestsRows.map(r => r.C_Number || r.id).filter(Boolean))];
+        const styles = [...new Set(requestsRows.map(r => r.Customer_Ref || r.style || r.Style).filter(Boolean))];
+        const pls = [...new Set(requestsRows.map(r => r.PL_Name || r.assignee).filter(Boolean))];
+        const customers = [...new Set(requestsRows.map(r => r.Customer || r.customer).filter(Boolean))];
+        const statuses = [...new Set(requestsRows.map(r => r.Status || r.status).filter(Boolean))];
 
         const fills = [
           { id: 'id-list-tp', vals: ids },
@@ -1338,9 +1743,12 @@
 
       const formatDateOnly = (dateStr) => {
         if (!dateStr || dateStr === '-') return '-';
-        if (typeof dateStr === 'string' && dateStr.includes('/')) return dateStr.split(' ')[0];
-        const d = globalParseSheetDate(dateStr) || new Date(dateStr);
-        if (!d || isNaN(d)) return String(dateStr).split(' ')[0] || '-';
+        const d = globalParseSheetDate(dateStr);
+        if (!d || isNaN(d)) {
+          // If parse fails but it looks like a date string, try to clean it
+          if (typeof dateStr === 'string' && dateStr.includes('/')) return dateStr.split(' ')[0];
+          return String(dateStr);
+        }
         const day = String(d.getDate()).padStart(2, '0');
         const month = String(d.getMonth() + 1).padStart(2, '0');
         const year = d.getFullYear();
@@ -1349,12 +1757,12 @@
 
       function updateStats() {
         const uploadCount = requestsRows.filter(row => {
-          const statusUpper = (row.status || '').toUpperCase().trim();
+          const statusUpper = (row.Status || row.status || '').toUpperCase().trim();
           return statusUpper.includes('TECHPACK') || statusUpper.includes('TECKPACK');
         }).length;
 
         const completeCount = requestsRows.filter(row => {
-          const statusUpper = (row.status || '').toUpperCase().trim();
+          const statusUpper = (row.Status || row.status || '').toUpperCase().trim();
           return statusUpper === 'AWAITING PATTERN';
         }).length;
 
@@ -1367,7 +1775,7 @@
 
       function getFilteredRowsForCurrentTab() {
         return requestsRows.filter(row => {
-          const statusUpper = (row.status || '').toUpperCase().trim();
+          const statusUpper = (row.Status || row.status || '').toUpperCase().trim();
           const isAwaitingTechpack = statusUpper.includes('TECHPACK') || statusUpper.includes('TECKPACK');
           const isAwaitingPattern = statusUpper === 'AWAITING PATTERN';
 
@@ -1376,16 +1784,16 @@
 
           if (searchText) {
             const q = searchText.toLowerCase();
-            if (!(row.id || '').toLowerCase().includes(q) &&
-              !(row.style || row.Style || '').toLowerCase().includes(q) &&
-              !(row.customer || row.Customer || '').toLowerCase().includes(q)) return false;
+            if (!(row.C_Number || row.id || '').toLowerCase().includes(q) &&
+              !(row.Customer_Ref || row.style || row.Style || '').toLowerCase().includes(q) &&
+              !(row.Customer || row.customer || '').toLowerCase().includes(q)) return false;
           }
 
-          if (advFilter.id && !(row.id || '').toLowerCase().includes(advFilter.id.toLowerCase())) return false;
-          if (advFilter.style && !(row.style || row.Style || '').toLowerCase().includes(advFilter.style.toLowerCase())) return false;
-          if (advFilter.pl && !(row.assignee || row.PL_Name || '').toLowerCase().includes(advFilter.pl.toLowerCase())) return false;
-          if (advFilter.customer && !(row.customer || row.Customer || '').toLowerCase().includes(advFilter.customer.toLowerCase())) return false;
-          if (advFilter.status && !(row.status || row.Status || '').toLowerCase().includes(advFilter.status.toLowerCase())) return false;
+          if (advFilter.id && !(row.C_Number || row.id || '').toLowerCase().includes(advFilter.id.toLowerCase())) return false;
+          if (advFilter.style && !(row.Customer_Ref || row.style || row.Style || '').toLowerCase().includes(advFilter.style.toLowerCase())) return false;
+          if (advFilter.pl && !(row.PL_Name || row.assignee || '').toLowerCase().includes(advFilter.pl.toLowerCase())) return false;
+          if (advFilter.customer && !(row.Customer || row.customer || '').toLowerCase().includes(advFilter.customer.toLowerCase())) return false;
+          if (advFilter.status && !(row.Status || row.status || '').toLowerCase().includes(advFilter.status.toLowerCase())) return false;
 
           return true;
         });
@@ -1477,7 +1885,7 @@
         }
 
         filteredRows.forEach((row, index) => {
-          const safeId = row.id || `REQ-${index + 1}`;
+          const safeId = row.C_Number || row.id || `REQ-${index + 1}`;
 
           let colValue = '-';
           let actionButtons = '';
@@ -1505,7 +1913,7 @@
 
           if (currentTab === 'Uploads') {
             // Calculate PL Overdue (Today - Created Date)
-            const created = parseSheetDate(row.createdDate);
+            const created = parseSheetDate(row.Created || row.createdDate);
             if (created && !isNaN(created)) {
               const today = new Date();
               // Multiply by 1000 ms * 60 s * 60 m = hours
@@ -1532,7 +1940,7 @@
         `;
           } else {
             // Calculate PL_Leadtime (Uploaded Date - Created Date) for Completed
-            const created = parseSheetDate(row.createdDate);
+            const created = parseSheetDate(row.Created || row.createdDate);
             const uploaded = parseSheetDate(row.PL_Uploaded_Date);
 
             if (created && !isNaN(created) && uploaded && !isNaN(uploaded)) {
@@ -1557,18 +1965,18 @@
           const tr = document.createElement('tr');
           tr.innerHTML = `
         <td class="req-id">${safeId}</td>
-        <td class="style-name">${row.style || '-'}</td>
-        <td class="customer-name">${row.customer || '-'}</td>
+        <td class="style-name">${row.Customer_Ref || row.style || '-'}</td>
+        <td class="customer-name">${row.Customer || row.customer || '-'}</td>
         <td>
           <div class="assignee">
-            <img class="assignee-avatar" src="${row.avatar || 'https://i.pravatar.cc/150?u=' + encodeURIComponent(safeId)}" alt="${row.assignee || 'User'}" />
-            ${row.assignee || 'Unassigned'}
+            <img class="assignee-avatar" src="${row.avatar || 'https://i.pravatar.cc/150?u=' + encodeURIComponent(safeId)}" alt="${row.PL_Name || row.assignee || 'User'}" />
+            ${row.PL_Name || row.assignee || 'Unassigned'}
           </div>
         </td>
-        <td>${formatToDDMMYYYY(row.due)}</td>
+        <td>${formatToDDMMYYYY(row.Costing_Expected_Date || row.due)}</td>
         <td>
           <span class="status-badge ${row.statusClass || 'status-pending'}">
-            ${row.status || 'PENDING'}
+            ${row.Status || row.status || 'PENDING'}
           </span>
         </td>
         <td>${colValue}</td>
@@ -1584,17 +1992,19 @@
         uploadBtns.forEach(btn => {
           btn.addEventListener('click', (e) => {
             const id = e.currentTarget.getAttribute('data-id');
-            const rowData = requestsRows.find((r, i) => (r.id || `REQ-${i + 1}`) === id);
+            const rowData = requestsRows.find((r, i) => (r.C_Number || r.id || `REQ-${i + 1}`) === id);
 
             if (rowData) {
-              document.getElementById('sel-detail-id').textContent = rowData.id || id;
-              document.getElementById('sel-detail-title').textContent = rowData.style || rowData.Style || '-';
-              document.getElementById('sel-detail-cust').textContent = rowData.customer || rowData.Customer || '-';
-              document.getElementById('sel-detail-dept').textContent = rowData.Cus_Dept || rowData.cusDept || '-';
-              document.getElementById('sel-detail-season').textContent = rowData.TKL_Season || rowData.tklSeason || '-';
-              document.getElementById('sel-detail-fabric').textContent = rowData.Main_Fabric || rowData.mainFabric || '-';
-              document.getElementById('sel-detail-header').textContent = rowData.Fabric_Header || rowData.fabricHeader || '-';
-              document.getElementById('sel-detail-pl').textContent = rowData.assignee || rowData.PL_Name || '-';
+              document.getElementById('sel-detail-id').textContent = rowData.C_Number || rowData.id || id;
+              document.getElementById('sel-detail-title').textContent = rowData.Customer_Ref || rowData.style || rowData.Style || '-';
+              document.getElementById('sel-detail-cust').textContent = rowData.Customer || rowData.customer || '-';
+              document.getElementById('sel-detail-dept').textContent = rowData.Customer_Department || rowData.Cus_Dept || '-';
+              document.getElementById('sel-detail-season').textContent = rowData.Season || rowData.TKL_Season || '-';
+
+              // Fabric Details Consolidation
+              renderFabricDetails(rowData);
+
+              document.getElementById('sel-detail-pl').textContent = rowData.PL_Name || rowData.assignee || '-';
               document.getElementById('sel-detail-status').textContent = rowData.status || rowData.Status || '-';
               document.getElementById('sel-detail-created').textContent = formatDateOnly(rowData.createdDate || rowData.Created);
               document.getElementById('sel-detail-created-by').textContent = rowData.createdBy || rowData['Created By'] || '-';
@@ -1627,43 +2037,8 @@
         detailsBtns.forEach(btn => {
           btn.addEventListener('click', (e) => {
             const id = e.currentTarget.getAttribute('data-id');
-            const rowData = requestsRows.find((r, i) => (r.id || `REQ-${i + 1}`) === id);
-
-            if (rowData) {
-              const detailsContent = document.getElementById('details-content');
-
-              // Map to present exactly what the user requested, in a beautiful layout
-              const displayFields = [
-                { label: 'C_Number', value: rowData.id },
-                { label: 'Customer Reference', value: rowData.Style || rowData.style || rowData.Customer_Ref || rowData.customerRef },
-                { label: 'Customer Type', value: rowData.Customer_Type || rowData.customerType || rowData.Cus_Dept || rowData.cusDept },
-                { label: 'Customer', value: rowData.Customer || rowData.customer },
-                { label: 'TKL Season', value: rowData.TKL_Season || rowData.tklSeason },
-                { label: 'Main Fabric', value: rowData.Main_Fabric || rowData.mainFabric },
-                { label: 'Fabric Header', value: rowData.Fabric_Header || rowData.fabricHeader },
-                { label: 'PL Name', value: rowData.PL_Name || rowData.assignee },
-                { label: 'Status', value: rowData.Status || rowData.status },
-                { label: 'Created', value: formatDateOnly(rowData.Created || rowData.createdDate) },
-                { label: 'Created By', value: rowData['Created By'] || rowData.createdBy }
-              ];
-
-              detailsContent.innerHTML = displayFields.map(field => {
-                // Apply special styling to the folder link
-                let displayValue = field.value || '-';
-                if (field.label === 'Status') {
-                  displayValue = `<span class="badge" style="background-color: var(--status-progress-bg); color: var(--status-progress-text); padding: 2px 8px; border-radius: 12px; font-weight: 600; font-size: 12px;">${displayValue}</span>`;
-                }
-
-                return `
-              <div style="display:flex; justify-content:space-between; border-bottom:1px solid #f3f4f6; padding: 10px 4px; align-items: flex-start; gap: 16px;">
-                <strong style="color: var(--text-muted); font-weight: 500; min-width: 120px;">${field.label}</strong>
-                <span style="color: var(--text-main); font-weight: 500; text-align: right; word-break: break-word;">${displayValue}</span>
-              </div>
-            `;
-              }).join('');
-
-              document.getElementById('details-modal').style.display = 'flex';
-            }
+            const rowData = requestsRows.find((r, i) => (r.C_Number || r.id || `REQ-${i + 1}`) === id);
+            openDetailsInternal(rowData);
           });
         });
 
@@ -1671,9 +2046,9 @@
         remarksBtns.forEach(btn => {
           btn.addEventListener('click', (e) => {
             const id = e.currentTarget.getAttribute('data-id');
-            const row = requestsRows.find(r => r.id === id);
+            const row = requestsRows.find(r => (r.C_Number || r.id) === id);
             document.getElementById('remarks-req-id').textContent = id;
-            document.getElementById('remarks-input').value = row ? (row.remarks || row.Remarks || '') : '';
+            document.getElementById('remarks-input').value = row ? (row['Remarks Techpack'] || row.remarks_techpack || row.remarks || '') : '';
             document.getElementById('remarks-modal').style.display = 'flex';
           });
         });
@@ -1723,8 +2098,8 @@
       const previewEmailBody = document.getElementById('preview-email-body');
       const previewUploadRemark = document.getElementById('preview-upload-remark');
 
-      if (submitBtn && emailModal) {
-        submitBtn.addEventListener('click', () => {
+      if (submitBtn) {
+        submitBtn.addEventListener('click', async () => {
           const activeReqId = document.getElementById('sel-detail-id').textContent;
           if (!activeReqId || activeReqId === '-' || activeReqId === 'C Number: -' || activeReqId === 'Request ID: -') {
             alert("No active request selected!");
@@ -1732,41 +2107,84 @@
           }
 
           const currentId = activeReqId.replace('C Number: ', '').replace('Request ID: ', '').trim();
-          const currentRef = document.getElementById('sel-detail-title').textContent || '-';
-          const currentCustomer = document.getElementById('sel-detail-cust').textContent || '-';
-          const currentPL = (document.getElementById('sel-detail-pl').textContent || '').replace('PL: ', '').trim();
-          const appLink = window.location.origin + window.location.pathname;
-          const uploadRemarkInput = document.getElementById('upload-remark-input');
-          const rowData = requestsRows.find((r, i) => (r.id || `REQ-${i + 1}`) === currentId);
-          const folderPath = rowData ? (rowData.folderLink || rowData.Folder_Path || rowData.folder_path || '').trim() : '';
+          const rowData = requestsRows.find((r, i) => (r.C_Number || r.id || `REQ-${i + 1}`) === currentId);
 
-          // Open folder path on submit while preserving the existing submit flow.
+          if (!rowData || !rowData._rowIndex) {
+            alert("Row identification error. Please refresh.");
+            return;
+          }
+
+          // 1. Automatic Folder Opening
+          const folderPath = (rowData.Folder_Path || rowData.folderLink || '').trim();
           if (folderPath && folderPath !== '-' && /^https?:\/\//i.test(folderPath)) {
             window.open(folderPath, '_blank');
           }
 
-          previewEmailTo.value = "YTeeluck@tropicknits.com";
-          previewEmailSubject.value = `Techpack Uploaded: ${currentId}`;
-          previewEmailBody.value = `Hi,\n\nTechpack has been uploaded.\n\nRef: ${currentRef}\nC_Number: ${currentId}\nCustomer: ${currentCustomer}\n\nApp link: ${appLink}\n\nRegards,\n\n${currentPL}`;
-          if (previewUploadRemark) {
-            previewUploadRemark.value = uploadRemarkInput
-              ? uploadRemarkInput.value.trim()
-              : (rowData ? (rowData.remarks || rowData.Remarks || '') : '');
-          }
-          emailModal.style.display = 'flex';
-          if (activeRequestBanner) activeRequestBanner.style.display = 'none';
-          if (uploadConfigSection) uploadConfigSection.style.display = 'none';
-          const detailsModal = document.getElementById('details-modal');
-          if (detailsModal) detailsModal.style.display = 'none';
+          // 2. Start Processing (Direct Upload)
+          const originalText = submitBtn.textContent;
+          submitBtn.textContent = "Processing & Sending...";
+          submitBtn.style.opacity = '0.7';
+          submitBtn.style.pointerEvents = 'none';
 
-          // Return user to Completed view after submit is clicked.
-          currentTab = 'Completed';
-          if (navCompleted && navUploads && navCalendar) {
-            navCompleted.classList.add('active');
-            navUploads.classList.remove('active');
-            navCalendar.classList.remove('active');
+          const uploadRemarkInput = document.getElementById('upload-remark-input');
+          const finalRemarks = uploadRemarkInput ? uploadRemarkInput.value.trim() : '';
+
+          // Construct Dynamic Recipients
+          const recipients = [
+            rowData['Created By'] || rowData.createdBy,
+            rowData['Acc_Email'] || rowData.acc_email || rowData.AccManagerEmail,
+            rowData['PL_Mail'] || rowData.plMasterEmail || rowData.PL_Email
+          ].filter(email => email && email.includes('@')).join(', ');
+
+          const currentRef = rowData.Customer_Ref || rowData.style || '-';
+          const currentCustomer = rowData.Customer || rowData.customer || '-';
+          const currentPL = rowData.PL_Name || rowData.assignee || 'Techpack Team';
+          const appLink = "https://techpack-costing1.vercel.app/";
+          const timestamp = getFullDateTime();
+
+          const payload = {
+            action: 'update',
+            rowIndex: rowData._rowIndex,
+            updates: {
+              'Status': 'Awaiting Pattern',
+              'PL_Uploaded_Date': timestamp,
+              'Remarks Techpack': finalRemarks
+            },
+            emailParams: {
+              to: recipients || "YTeeluck@tropicknits.com",
+              subject: `Update Request: ${currentId}`,
+              body: `Hello,\n\nThe request ${currentId} has been updated.\n\nChanges:\n- Status : "Awaiting Techpack" -> "Awaiting Pattern"\n- PL_Uploaded_Date : "" -> "${timestamp}"\nRemarks: ${finalRemarks || 'N/A'}\n\nApp access: ${appLink}\n\nRegards,\n\n${currentPL}`
+            }
+          };
+
+          try {
+            const response = await fetch(APPS_SCRIPT_URL, {
+              method: 'POST',
+              body: JSON.stringify(payload)
+            });
+            const result = await response.json();
+            if (result.status !== 'success') throw new Error(result.message || "Update failed");
+
+            alert("Techpack submitted and notification emails sent!");
+            if (uploadRemarkInput) uploadRemarkInput.value = '';
+            uploadConfigSection.style.display = 'none';
+            if (activeRequestBanner) activeRequestBanner.style.display = 'none';
+
+            // Switch to Completed Tab
+            currentTab = 'Completed';
+            if (navCompleted && navUploads) {
+              navCompleted.classList.add('active');
+              navUploads.classList.remove('active');
+            }
+            await loadTableData();
+          } catch (error) {
+            console.error("Submission error:", error);
+            alert("Error: " + error.message);
+          } finally {
+            submitBtn.textContent = originalText;
+            submitBtn.style.opacity = '1';
+            submitBtn.style.pointerEvents = 'auto';
           }
-          renderTable();
         });
       }
 
@@ -1784,32 +2202,31 @@
         saveRemarksBtn.addEventListener('click', async () => {
           const id = document.getElementById('remarks-req-id').textContent;
           const remarksVal = document.getElementById('remarks-input').value.trim();
+          const row = requestsRows.find(r => (r.C_Number || r.id) === id);
 
           saveRemarksBtn.textContent = 'Saving...';
           saveRemarksBtn.disabled = true;
-
           try {
-            await fetch(GOOGLE_SCRIPT_URL, {
+            const response = await fetch(APPS_SCRIPT_URL, {
               method: 'POST',
-              mode: 'no-cors',
-              headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({
+                action: 'update',
+                rowIndex: row ? row._rowIndex : null,
                 requestId: id,
-                // Keep variable names as-is, but send the backend-canonical action.
-                // The backend also accepts old aliases, but this removes ambiguity.
-                remarks: remarksVal,
-                storageAreaRemarks: remarksVal,
-                Storage_Area_Remarks: remarksVal,
-                action: 'saveStorageAreaRemarks'
+                updates: {
+                  'Remarks Techpack': remarksVal
+                }
               })
             });
-            // With no-cors we can't inspect the response; verify by reloading data.
+            const result = await response.json();
+            if (result.status !== 'success') throw new Error(result.message || "Failed to update remark");
+
             await loadTableData();
-            alert('Remark saved (data refreshed).');
+            alert('Remark saved successfully.');
             remarksModal.style.display = 'none';
-          } catch (err) {
-            console.error(err);
-            alert('Failed to save remark.');
+          } catch (error) {
+            console.error("Save remark error:", error);
+            alert("Error saving remark: " + error.message);
           } finally {
             saveRemarksBtn.textContent = 'Save Remark';
             saveRemarksBtn.disabled = false;
@@ -1822,72 +2239,8 @@
       }
 
       if (confirmUploadBtn) {
-        confirmUploadBtn.addEventListener('click', async () => {
-          const activeReqId = document.getElementById('sel-detail-id').textContent;
-          const currentId = activeReqId.replace('C Number: ', '').replace('Request ID: ', '').trim();
-          const currentRef = document.getElementById('sel-detail-title').textContent || '-';
-          const currentCustomer = document.getElementById('sel-detail-cust').textContent || '-';
-          const currentPL = (document.getElementById('sel-detail-pl').textContent || '').replace('PL: ', '').trim();
-
-          const originalText = confirmUploadBtn.textContent;
-          confirmUploadBtn.textContent = "Saving to Database...";
-          confirmUploadBtn.style.opacity = '0.7';
-          confirmUploadBtn.style.pointerEvents = 'none';
-
-          const payload = {
-            requestId: currentId,
-            timestamp: new Date().toISOString(),
-            status: 'Awaiting Pattern',
-            PL_Uploaded_Date: getFullDateTime(),
-            remarks: previewUploadRemark ? previewUploadRemark.value.trim() : '',
-            storageAreaRemarks: previewUploadRemark ? previewUploadRemark.value.trim() : '',
-            Storage_Area_Remarks: previewUploadRemark ? previewUploadRemark.value.trim() : '',
-            emailTo: previewEmailTo.value.trim(),
-            emailSubject: previewEmailSubject.value.trim(),
-            emailBody: previewEmailBody.value,
-            plAlias: currentPL || "Techpack System",
-            currentRef: currentRef,
-            currentCustomer: currentCustomer,
-            appLink: window.location.origin + window.location.pathname
-          };
-
-          try {
-            await fetch(GOOGLE_SCRIPT_URL, {
-              method: 'POST',
-              mode: 'no-cors',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify(payload)
-            });
-
-            const uploadRemarkInput = document.getElementById('upload-remark-input');
-            if (uploadRemarkInput) uploadRemarkInput.value = '';
-            if (previewUploadRemark) previewUploadRemark.value = '';
-            emailModal.style.display = 'none';
-            const detailsModal = document.getElementById('details-modal');
-            if (detailsModal) detailsModal.style.display = 'none';
-            if (activeRequestBanner) activeRequestBanner.style.display = 'none';
-            if (uploadConfigSection) uploadConfigSection.style.display = 'none';
-
-            // Refresh full dataset so all counters/tabs are consistent.
-            await loadTableData();
-
-            // Ensure user sees the updated list immediately.
-            currentTab = 'Completed';
-            if (navCompleted && navUploads && navCalendar) {
-              navCompleted.classList.add('active');
-              navUploads.classList.remove('active');
-              navCalendar.classList.remove('active');
-            }
-            renderTable();
-
-          } catch (error) {
-            console.error("Error saving data:", error);
-            alert("❌ Failed to save data. See console for details.");
-          } finally {
-            confirmUploadBtn.textContent = originalText;
-            confirmUploadBtn.style.opacity = '1';
-            confirmUploadBtn.style.pointerEvents = 'auto';
-          }
+        confirmUploadBtn.addEventListener('click', () => {
+          emailModal.style.display = 'none';
         });
       }
 
@@ -2081,41 +2434,7 @@
                   btn.addEventListener('click', (e) => {
                     const id = e.currentTarget.getAttribute('data-id');
                     const rowData = requestsRows.find(r => r.id === id);
-
-                    if (rowData) {
-                      const detailsContent = document.getElementById('details-content');
-
-                      // Exactly identical logic to your Completed Table Details!
-                      const displayFields = [
-                        { label: 'C_Number', value: rowData.id },
-                        { label: 'Customer Reference', value: rowData.Style || rowData.style || rowData.Customer_Ref || rowData.customerRef },
-                        { label: 'Customer Type', value: rowData.Customer_Type || rowData.customerType || rowData.Cus_Dept || rowData.cusDept },
-                        { label: 'Customer', value: rowData.Customer || rowData.customer },
-                        { label: 'TKL Season', value: rowData.TKL_Season || rowData.tklSeason },
-                        { label: 'Main Fabric', value: rowData.Main_Fabric || rowData.mainFabric },
-                        { label: 'Fabric Header', value: rowData.Fabric_Header || rowData.fabricHeader },
-                        { label: 'PL Name', value: rowData.PL_Name || rowData.assignee },
-                        { label: 'Status', value: rowData.Status || rowData.status },
-                        { label: 'Created', value: formatDateOnly(rowData.Created || rowData.createdDate) },
-                        { label: 'Created By', value: rowData['Created By'] || rowData.createdBy }
-                      ];
-
-                      detailsContent.innerHTML = displayFields.map(field => {
-                        let displayValue = field.value || '-';
-                        if (field.label === 'Status') {
-                          displayValue = `<span class="badge" style="background-color: var(--status-progress-bg); color: var(--status-progress-text); padding: 2px 8px; border-radius: 12px; font-weight: 600; font-size: 12px;">${displayValue}</span>`;
-                        }
-
-                        return `
-                              <div style="display:flex; justify-content:space-between; border-bottom:1px solid #f3f4f6; padding: 10px 4px; align-items: flex-start; gap: 16px;">
-                                <strong style="color: var(--text-muted); font-weight: 500; min-width: 120px;">${field.label}</strong>
-                                <span style="color: var(--text-main); font-weight: 500; text-align: right; word-break: break-word;">${displayValue}</span>
-                              </div>
-                            `;
-                      }).join('');
-
-                      document.getElementById('details-modal').style.display = 'flex';
-                    }
+                    openDetailsInternal(rowData);
                   });
                 });
 
@@ -2137,26 +2456,79 @@
         });
       }
 
-      function openDetails(id) {
-        const rowData = requestsRows.find((r, i) => (r.id || `REQ-${i + 1}`) === id);
+      function openDetailsInternal(rowData) {
         if (!rowData) return;
         const detailsContent = document.getElementById('details-content');
-        const displayFields = [
-          { label: 'C_Number', value: rowData.id },
-          { label: 'Customer Reference', value: rowData.Style || rowData.style || rowData.Customer_Ref || rowData.customerRef },
-          { label: 'Customer Type', value: rowData.Customer_Type || rowData.customerType || rowData.Cus_Dept || rowData.cusDept },
-          { label: 'Customer', value: rowData.Customer || rowData.customer },
-          { label: 'PL Name', value: rowData.PL_Name || rowData.assignee },
-          { label: 'Remarks', value: rowData.remarks || rowData.Remarks || '' },
-          { label: 'Created Date', value: formatToDDMMYYYY(rowData.createdDate || rowData.Created) },
-          { label: 'Status', value: rowData.Status || rowData.status }
-        ];
-        detailsContent.innerHTML = displayFields.map(field => {
-          let displayValue = field.value || '-';
-          if (field.label === 'Status') displayValue = `<span class="badge" style="background-color: var(--status-progress-bg); color: var(--status-progress-text); padding: 4px 8px; border-radius: 12px; font-weight: 600; font-size: 11px;">${displayValue}</span>`;
-          return `<div style="display:flex; justify-content:space-between; border-bottom:1px solid #f3f4f6; padding: 10px 4px; align-items: flex-start; gap: 16px;"><strong style="color: var(--text-muted); font-weight: 500; min-width: 120px;">${field.label}</strong><span style="color: var(--text-main); font-weight: 500; text-align: right; word-break: break-word;">${displayValue}</span></div>`;
-        }).join('');
+        detailsContent.innerHTML = "";
+
+        // 1. Fabric Details at the top
+        const fabricTableDiv = document.createElement('div');
+        fabricTableDiv.id = "modal-fabric-container";
+        fabricTableDiv.style.marginBottom = "24px";
+        detailsContent.appendChild(fabricTableDiv);
+        renderFabricDetails(rowData, 'modal-fabric-container');
+
+        // 2. Dynamic General Details based on all available keys
+        const listContainer = document.createElement('div');
+        listContainer.className = "form-list";
+
+        // Internal/Technical keys to exclude from display loop (will handle Folder_Path later)
+        const excludeKeys = ['_rowIndex', 'Fabric Add Ons', 'Fabric_Add_Ons', 'folderLink', 'avatar', 'statusClass', 'id', 'Style', 'Main_Fabric', 'Fabric_Header', 'Folder_Path', 'Folder Path', 'PowerAppsId', 'PowerAppsId__'];
+
+        Object.keys(rowData).forEach(key => {
+          if (excludeKeys.includes(key)) return;
+
+          let val = rowData[key];
+          if (val === undefined || val === null || String(val).trim() === "" || String(val).trim() === "-" || String(val).trim() === "N/A") return;
+
+          const div = document.createElement('div');
+          div.className = "detail-row";
+
+          let labelName = key.replace(/_/g, ' ');
+          if (labelName.toLowerCase() === "c number") labelName = "C Number";
+
+          let displayVal = val;
+          if (key.toLowerCase().includes('status')) {
+            displayVal = `<span class="badge" style="background-color: var(--status-progress-bg); color: var(--status-progress-text); padding: 2px 8px; border-radius: 12px; font-weight: 600; font-size: 11px;">${val}</span>`;
+          } else if (key.toLowerCase().includes('date') || key.toLowerCase() === 'created') {
+            displayVal = formatDateOnly(val);
+          } else if (String(val).startsWith('http')) {
+            displayVal = `<a href="${val}" target="_blank" style="color: #3b82f6; font-weight: 700; text-decoration: underline;">Open Folder</a>`;
+          }
+
+          div.innerHTML = `
+            <span class="detail-label" style="text-transform: capitalize;">${labelName}</span>
+            <span class="detail-value">${displayVal}</span>
+          `;
+          listContainer.appendChild(div);
+        });
+
+        // 3. Append Folder Path at the VERY END
+        const folderKey = Object.keys(rowData).find(k => k === 'Folder_Path' || k === 'Folder Path');
+        if (folderKey && rowData[folderKey]) {
+          const folderVal = rowData[folderKey];
+          if (folderVal && String(folderVal).trim() !== "" && String(folderVal).trim() !== "-") {
+            const div = document.createElement('div');
+            div.className = "detail-row";
+            let displayVal = folderVal;
+            if (String(folderVal).startsWith('http')) {
+              displayVal = `<a href="${folderVal}" target="_blank" style="color: #3b82f6; font-weight: 700; text-decoration: underline;">Open Folder</a>`;
+            }
+            div.innerHTML = `
+              <span class="detail-label">Folder Path</span>
+              <span class="detail-value">${displayVal}</span>
+            `;
+            listContainer.appendChild(div);
+          }
+        }
+
+        detailsContent.appendChild(listContainer);
         document.getElementById('details-modal').style.display = 'flex';
+      }
+
+      function openDetails(id) {
+        const rowData = requestsRows.find((r, i) => (r.id || r.C_Number || `REQ-${i + 1}`) === id);
+        openDetailsInternal(rowData);
       }
 
       function openRemarks(id) {
@@ -2222,7 +2594,73 @@
         });
       }
 
+      // --- SESSION MANAGEMENT (Meeting Style) ---
+
+      function consumeUrlSession() {
+        const REMEMBERED_USER_KEY = 'ACC_REMEMBERED_USER';
+        const hash = window.location.hash;
+        const urlParams = new URLSearchParams(window.location.search);
+        const querySession = urlParams.get('session');
+        
+        let encodedData = null;
+        if (hash.startsWith('#session=')) {
+          encodedData = hash.substring(9);
+        } else if (querySession) {
+          encodedData = querySession;
+        }
+
+        if (encodedData) {
+          try {
+            const decodedData = JSON.parse(decodeURIComponent(escape(atob(encodedData))));
+            if (decodedData && decodedData.loginId) {
+              localStorage.setItem(REMEMBERED_USER_KEY, JSON.stringify(decodedData));
+              window.history.replaceState(null, null, window.location.pathname);
+              return true;
+            }
+          } catch (e) { console.error('Session error:', e); }
+        }
+        return false;
+      }
+
+      function setupUserSession() {
+        const REMEMBERED_USER_KEY = 'ACC_REMEMBERED_USER';
+        consumeUrlSession();
+
+        const userAvatar = document.getElementById('user-avatar');
+        const dropdownEmail = document.getElementById('dropdown-email');
+        const profileTrigger = document.getElementById('profile-trigger');
+        const userDropdown = document.getElementById('user-dropdown');
+        const signOutBtn = document.getElementById('sign-out-btn');
+
+        if (!userAvatar || !dropdownEmail || !profileTrigger || !userDropdown || !signOutBtn) return;
+
+        const sessionData = JSON.parse(localStorage.getItem(REMEMBERED_USER_KEY) || 'null');
+        if (sessionData) {
+          const name = sessionData.username || sessionData.loginId || 'User';
+          const email = sessionData.email || sessionData.loginId || 'No email';
+          userAvatar.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(name)}&background=ed8936&color=fff&bold=true`;
+          dropdownEmail.textContent = email;
+        } else {
+          dropdownEmail.textContent = 'Non connecté';
+        }
+
+        profileTrigger.addEventListener('click', (e) => {
+          e.stopPropagation();
+          userDropdown.classList.toggle('active');
+        });
+
+        document.addEventListener('click', (e) => {
+          if (!profileTrigger.contains(e.target)) userDropdown.classList.remove('active');
+        });
+
+        signOutBtn.addEventListener('click', () => {
+          localStorage.removeItem(REMEMBERED_USER_KEY);
+          window.location.href = 'https://costing-app-beta.vercel.app/';
+        });
+      }
+
       // Final Init Call
+      setupUserSession();
       loadTableData();
 
     });
